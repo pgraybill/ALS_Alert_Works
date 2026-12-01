@@ -8,6 +8,7 @@
   #include <SSD1803A_I2C.h>       // Library for DOGS164-A LCD Display
   #include <Bounce2.h>            // Button Debouncing
   #include <EEPROM.h>             // EEPROM Storage for Wi-Fi/Firebase Credentials
+  #include <Preferences.h>        // Remembers "was monitoring" across power cuts
   #include <WiFi.h>               // ESP32 Wi-Fi Stack
   #include <Firebase_ESP_Client.h>// Firebase Client
   #include <addons/TokenHelper.h> // Token status callbacks for Firebase
@@ -83,6 +84,10 @@
   // 0=none, 1=alarm trigger, 2=left electrode loose, 3=right electrode loose, 4=cal fail
   volatile uint8_t Trigger = 0;
   volatile bool runSampling = false;
+
+  // Whether the device was monitoring, saved so it resumes after a power cut.
+  Preferences devicePrefs;
+  bool savedMonitoring = false;
 
   // Requests from the Wi-Fi task to the UI task. Only the UI task changes MenuState.
   volatile bool remoteStopRequested = false;  // App pressed "Stop Alarm"
@@ -300,6 +305,15 @@ void setup() {
 
   // Create FreeRTOS Tasks on Core 0
   // WiFiTask needs 16 KB: TLS handshakes in Firebase_ESP_Client overflow 8 KB
+  // Resume monitoring if the device was monitoring when it lost power
+    devicePrefs.begin("alsalert", false);
+    savedMonitoring = devicePrefs.getBool("monitoring", false);
+    if (savedMonitoring) {
+      Serial.println("Was monitoring before power loss: resuming Run Device");
+      MenuState = Run_Device;
+      stateJustChanged = 1;
+    }
+
     xTaskCreatePinnedToCore(TaskBiosignal, "BiosignalTask", 4096,  NULL, 5, NULL, 0);
     xTaskCreatePinnedToCore(TaskUI_FSM,    "UITask",        4096,  NULL, 2, NULL, 0);
     xTaskCreatePinnedToCore(TaskWiFiCloud, "WiFiTask",      16384, NULL, 1, NULL, 0);
@@ -337,6 +351,17 @@ void TaskUI_FSM(void *pvParameters) {
         SelState = opt1;
         lcd.cls();
         MenuState = Calibration_Menu;
+      }
+    }
+
+    // Remember whether the device is monitoring, so it resumes after a power cut.
+    // An alarm or calibration keeps the previous value (monitoring was only paused);
+    // any menu (including after the red button) means not monitoring.
+    if (MenuState != Alarm_State && MenuState != Calibration_Menu) {
+      bool monitoringNow = (MenuState == Run_Device);
+      if (monitoringNow != savedMonitoring) {
+        savedMonitoring = monitoringNow;
+        devicePrefs.putBool("monitoring", monitoringNow);
       }
     }
 
@@ -897,9 +922,11 @@ void TaskUI_FSM(void *pvParameters) {
 
         digitalWrite(Alarm, LOW);
 
-        // Stopped from the app: silence and go straight back to monitoring the patient.
-        // (A failed calibration has nothing to monitor with, so it still returns to the menu.)
-        if (remoteStopRequested && Trigger != 4) {
+        // Patient alarm stopped from the app: silence and go straight back to monitoring.
+        // A loose electrode would re-alarm at once if monitoring resumed, and a failed
+        // calibration has nothing to monitor with, so those return to the menu like the
+        // red button (someone has to fix them at the device).
+        if (remoteStopRequested && Trigger == 1) {
           remoteStopRequested = false;
           Trigger = 0;
           SelState = opt1;
