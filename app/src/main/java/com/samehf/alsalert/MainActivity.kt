@@ -110,7 +110,7 @@ class MainActivity : AppCompatActivity() {
                             startActivity(intent)
                         }
                     } else {
-                        Toast.makeText(this,"Error Logging In",Toast.LENGTH_LONG).show()
+                        Toast.makeText(this,"Couldn't sign in. Check your internet connection and try again.",Toast.LENGTH_LONG).show()
                     }
                     loginbutton.visibility = View.VISIBLE
                     signupbutton.visibility = View.VISIBLE

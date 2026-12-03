@@ -10,6 +10,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
@@ -82,11 +83,16 @@ class connectionFragment : Fragment(R.layout.fragment_connection) {
                 clickHandled = true
                 handler.postDelayed({
                     // No answer from the device: report it and let the user try again
-                    wifiTestText.text = "Failed!"
+                    wifiTestText.text = "No reply from the device. Check that it's on and connected to Wi-Fi."
+                    wifiTestText.setTextColor(ContextCompat.getColor(requireContext(), R.color.alarm_red))
+                    wifiTestButton.isEnabled = true
+                    wifiTestButton.text = getString(R.string.device_check)
                     clickHandled = false
                     listener?.remove()
                 }, wifiTestTimeoutMs)
-                wifiTestButton.setBackgroundColor(Color.RED)
+                wifiTestText.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary))
+                wifiTestButton.isEnabled = false
+                wifiTestButton.text = "Checking…"
                 Log.d("connected", "here now1")
                 db.collection("ALSAlert").document(uid)
                     .update("connected", "3")
@@ -107,8 +113,10 @@ class connectionFragment : Fragment(R.layout.fragment_connection) {
 
                         val connected = snapshot?.getString("connected")
                         if (connected == "4") {
-                            // The device answered the test
-                            wifiTestButton.setBackgroundColor(Color.GREEN)
+                            // The device answered the test (lastConnection updates wifiTestText)
+                            wifiTestText.setTextColor(ContextCompat.getColor(requireContext(), R.color.success_green))
+                            wifiTestButton.isEnabled = true
+                            wifiTestButton.text = getString(R.string.device_check)
                             clickHandled = false
                             handler.removeCallbacksAndMessages(null)
                             listener?.remove()

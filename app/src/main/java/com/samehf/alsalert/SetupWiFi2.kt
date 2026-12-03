@@ -67,8 +67,10 @@ class SetupWiFi2 : AppCompatActivity() {
 
         submit.setOnClickListener {
             submit.visibility = View.GONE
-            wifiname.visibility = View.GONE
-            wifipass.visibility = View.GONE
+            findViewById<View>(R.id.wifiNameLayout).visibility = View.GONE
+            findViewById<View>(R.id.wifiPassLayout).visibility = View.GONE
+            findViewById<View>(R.id.setupNote).visibility = View.GONE
+            findViewById<View>(R.id.setupWaitingText).visibility = View.VISIBLE
             progressBar.visibility = View.VISIBLE
             finished = false
 

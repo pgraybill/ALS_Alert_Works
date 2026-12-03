@@ -1,20 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android">
+
     <item
         android:id="@+id/home"
-        android:title="Home"
-        android:icon="@drawable/home_foreground"/>
+        android:title="@string/nav_home"
+        android:icon="@drawable/ic_nav_home"/>
+
     <item
         android:id="@+id/connection"
-        android:title="Connection"
-        android:icon="@drawable/connection_foreground"/>
-    <item
-        android:id="@+id/settings"
-        android:title="Settings"
-        android:icon="@drawable/settings_foreground"/>
+        android:title="@string/nav_device"
+        android:icon="@drawable/ic_nav_device"/>
+
     <item
         android:id="@+id/calibration"
-        android:icon="@android:drawable/btn_star"
-        android:title="Calibration" />
+        android:title="@string/nav_calibration"
+        android:icon="@drawable/ic_nav_calibration" />
+
+    <item
+        android:id="@+id/settings"
+        android:title="@string/nav_settings"
+        android:icon="@drawable/ic_nav_settings"/>
+
 </menu>

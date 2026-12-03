@@ -7,4 +7,103 @@
 <!--        <item name="colorAccent">@color/colorAccent</item>-->
     </style>
 
+    <!-- ================= Screen layout ================= -->
+    <!-- Scrollable page content -->
+    <style name="ALSAlert.Page" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:paddingTop">24dp</item>
+        <item name="android:paddingBottom">24dp</item>
+    </style>
+
+    <!-- ================= Text ================= -->
+    <style name="TextAppearance.ALSAlert.AppName" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:textColor">@color/brand_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.ALSAlert.Title" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.ALSAlert.SectionTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.ALSAlert.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:lineSpacingExtra">4sp</item>
+    </style>
+
+    <style name="TextAppearance.ALSAlert.Secondary" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:lineSpacingExtra">2sp</item>
+    </style>
+
+    <style name="TextAppearance.ALSAlert.Label" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.ALSAlert.BigValue" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.ALSAlert.Error" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/alarm_red</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- ================= Buttons ================= -->
+    <!-- Filled primary button (default for all buttons through the theme) -->
+    <style name="Widget.ALSAlert.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <style name="Widget.ALSAlert.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <!-- Red: only for stopping alarms and resetting -->
+    <style name="Widget.ALSAlert.Button.Danger" parent="Widget.ALSAlert.Button">
+        <item name="backgroundTint">@color/alarm_red</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="Widget.ALSAlert.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- ================= Inputs and cards ================= -->
+    <style name="Widget.ALSAlert.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+
+    <style name="Widget.ALSAlert.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">1dp</item>
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="contentPadding">16dp</item>
+    </style>
+
+    <style name="Widget.ALSAlert.Card.Alert" parent="Widget.ALSAlert.Card">
+        <item name="cardBackgroundColor">@color/alarm_red_container</item>
+        <item name="cardElevation">0dp</item>
+    </style>
 </resources>

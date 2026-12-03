@@ -102,13 +102,12 @@ class homeFragment:Fragment(R.layout.fragment_home) {
         for (timestamp in timestampsList) {
             val textView = TextView(context)
             textView.text = dateFormat.format(timestamp.toDate())
-            textView.textSize = 20f  // Set text size to 20sp
-            textView.setTypeface(null, Typeface.BOLD)  // Set text to bold
-            textView.gravity = Gravity.LEFT  // Center the text horizontally
-            textView.setLineSpacing(8f, 1.0f)  // Adjust the first parameter for line spacing in pixels
+            textView.setTextAppearance(R.style.TextAppearance_ALSAlert_Body)
+            textView.gravity = Gravity.START
 
-            // Set padding (optional)
-            textView.setPadding(0, 8, 0, 8)
+            // Space between entries
+            val padding = (8 * resources.displayMetrics.density).toInt()
+            textView.setPadding(0, padding, 0, padding)
 
             // Add the TextView to the LinearLayout container
             container.addView(textView)

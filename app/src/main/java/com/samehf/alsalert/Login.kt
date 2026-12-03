@@ -106,14 +106,14 @@ private val db = FirebaseFirestore.getInstance()
                         //Toast.makeText(this, it.exception.toString(), Toast.LENGTH_SHORT).show()
                         Log.d("Login Error:", it.exception.toString())
                         if(it.exception.toString().contains("The supplied auth credential is incorrect")) {
-                            errorText.text = "Wrong Information"
+                            errorText.text = "Incorrect email or password."
                             errorText.visibility = View.VISIBLE
                         }
                     }
                 }
             } else {
                 //Toast.makeText(this, "Empty Inputs Are Not Allowed!", Toast.LENGTH_SHORT).show()
-                errorText.text = "All Fields Must be Filled"
+                errorText.text = "Enter your email and password."
                 errorText.visibility = View.VISIBLE
             }
         }

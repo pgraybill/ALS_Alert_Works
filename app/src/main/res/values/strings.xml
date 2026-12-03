@@ -3,4 +3,94 @@
     <string name="default_notification_channel_id">als_alerts</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- All screen text is here so wording can be changed in one place. -->
+
+    <!-- Start screen -->
+    <string name="start_tagline">Get notified on your phone whenever the person you care for needs help.</string>
+    <string name="start_log_in">Log in</string>
+    <string name="start_create_account">Create account</string>
+    <string name="start_signing_in">Signing in…</string>
+
+    <!-- Log in / create account -->
+    <string name="close">Close</string>
+    <string name="login_title">Log in</string>
+    <string name="login_subtitle">Use the account linked to your ALS Alert device.</string>
+    <string name="signup_title">Create account</string>
+    <string name="signup_subtitle">You\'ll use this account on this phone and on the ALS Alert device.</string>
+    <string name="field_email">Email</string>
+    <string name="field_password">Password</string>
+    <string name="field_password_helper">At least 6 characters</string>
+    <string name="field_confirm_password">Confirm password</string>
+
+    <!-- Wi-Fi setup, step 1 -->
+    <string name="setup_step1">Step 1 of 2</string>
+    <string name="setup1_title">Connect to the device</string>
+    <string name="setup1_intro">The device needs your Wi-Fi details. First, connect this phone to the device\'s own Wi-Fi network.</string>
+    <string name="setup1_item1">1.  Turn the device on. If it has been set up before, choose Wifi Setup → Reset WiFi on its screen.</string>
+    <string name="setup1_item2">2.  Open this phone\'s Wi-Fi settings and join the network called \"ALS Alert\". It has no password.</string>
+    <string name="setup1_item3">3.  If the phone warns that the network has no internet, choose to stay connected.</string>
+    <string name="setup1_item4">4.  Come back to this app and tap Continue.</string>
+    <string name="setup1_open_settings">Open Wi-Fi settings</string>
+    <string name="setup1_failed">Setup didn\'t finish. Reconnect this phone to \"ALS Alert\" and try again.</string>
+    <string name="setup_continue">Continue</string>
+
+    <!-- Wi-Fi setup, step 2 -->
+    <string name="setup_step2">Step 2 of 2</string>
+    <string name="setup2_title">Connect the device to Wi-Fi</string>
+    <string name="setup2_intro">Enter the Wi-Fi network the device should use. Names and passwords are case-sensitive.</string>
+    <string name="setup2_note">Use a home network or phone hotspot. School and work networks that need a sign-in won\'t work.</string>
+    <string name="field_wifi_name">Wi-Fi name</string>
+    <string name="field_wifi_password">Wi-Fi password</string>
+    <string name="setup2_submit">Connect device</string>
+    <string name="setup2_waiting">Connecting… this can take up to a minute. Please stay on this screen.</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_device">Device</string>
+    <string name="nav_calibration">Calibrate</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="home_title">Home</string>
+    <string name="home_last_alarm">Last alarm</string>
+    <string name="home_no_alarms">No alarms yet</string>
+    <string name="home_history">Alarm history</string>
+    <string name="home_history_empty">Patient alarms will be listed here, newest first.</string>
+    <string name="home_stop_alarm">Stop alarm</string>
+    <string name="home_stop_help">Silences the device and lets the patient know you\'ve seen the alarm.</string>
+
+    <!-- Device -->
+    <string name="device_title">Device</string>
+    <string name="device_connection">Connection</string>
+    <string name="device_last_check">Last successful check</string>
+    <string name="device_never">Never</string>
+    <string name="device_check">Check connection</string>
+    <string name="device_check_help">Asks the device to reply. This takes up to 20 seconds.</string>
+    <string name="device_alarm_test">Test the alarm</string>
+    <string name="device_alarm_test_help">Sounds the device alarm and sends a test notification to this phone.</string>
+    <string name="device_test_alarm">Test alarm</string>
+    <string name="device_stop_alarm">Stop alarm</string>
+
+    <!-- Calibration -->
+    <string name="cal_title">Calibration</string>
+    <string name="cal_intro">Calibrating tunes the device to the patient\'s eye movements. Do it when the electrodes are first attached or if alarms seem unreliable.</string>
+    <string name="cal_steps_title">How it works</string>
+    <string name="cal_item1">1.  Check that both electrodes are attached.</string>
+    <string name="cal_item2">2.  Tap Start calibration.</string>
+    <string name="cal_item3">3.  Within a few seconds the device counts down on its screen.</string>
+    <string name="cal_item4">4.  At GO, the patient looks left and right for 10 seconds.</string>
+    <string name="cal_item5">5.  The device saves the result and goes back to monitoring.</string>
+    <string name="cal_failed_note">If the device alarms and shows Calibration Failed, press its red button and try again.</string>
+    <string name="cal_start">Start calibration</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_email">Email</string>
+    <string name="settings_password">Password</string>
+    <string name="settings_show_password">Show password</string>
+    <string name="settings_reset_title">Reset</string>
+    <string name="settings_reset_help">Signs you out and clears the device\'s Wi-Fi details so it can be set up again. Press and hold the button for 5 seconds.</string>
+    <string name="settings_reset_button">Hold to reset app and device</string>
 </resources>

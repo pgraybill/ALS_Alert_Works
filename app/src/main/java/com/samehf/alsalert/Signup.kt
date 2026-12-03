@@ -85,25 +85,25 @@ class Signup : AppCompatActivity() {
                             //Toast.makeText(this, it.exception.toString(), Toast.LENGTH_SHORT).show()
                             Log.d("Signup Error:", it.exception.toString())
                             if(it.exception.toString().contains("is already in use by another")){
-                                errorText.text = "Email Already Used. Try a Different One"
+                                errorText.text = "An account with this email already exists."
                                 errorText.visibility = View.VISIBLE
                             } else if (it.exception.toString().contains("Password should be at least")) {
-                                errorText.text = "Password Must be at Least 6 Characters"
+                                errorText.text = "Password must be at least 6 characters."
                                 errorText.visibility = View.VISIBLE
                             } else if (it.exception.toString().contains("email address is badly")) {
-                                errorText.text = "Email is Wrong"
+                                errorText.text = "Enter a valid email address."
                                 errorText.visibility = View.VISIBLE
                             }
                         }
                     }
                 } else {
                     //Toast.makeText(this, "Password does not match!", Toast.LENGTH_SHORT).show()
-                    errorText.text = "Password Does Not Match"
+                    errorText.text = "Passwords don't match."
                     errorText.visibility = View.VISIBLE
                 }
             } else {
                 //Toast.makeText(this, "Empty Inputs Are Not Allowed!", Toast.LENGTH_SHORT).show()
-                errorText.text = "All Inputs Must Be Filled"
+                errorText.text = "Fill in all fields."
                 errorText.visibility = View.VISIBLE
             }
         }

@@ -1,43 +1,93 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".calibrationFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-
-    <TextView
-        android:id="@+id/textView20"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Calibration Page"
-        android:translationX="140dp" />
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="40dp"
-        android:layout_marginTop="40dp"
-        android:layout_marginEnd="24dp"
-        android:scrollbarStyle="insideInset"
-        android:textAlignment="textStart"
-        android:visibility="visible"
-        tools:visibility="visible">
+    <LinearLayout style="@style/ALSAlert.Page">
 
         <TextView
-            android:id="@+id/textView18"
+            android:id="@+id/textView20"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/cal_title"
+            android:textAppearance="@style/TextAppearance.ALSAlert.Title" />
+
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Calibration Instructions \n1. Check that both electrodes are attached. \n2. Tap Start Calibration. \n3. Within a few seconds the device counts down on its screen. \n4. At GO, the patient looks left and right for 10 seconds. \n5. The device then goes back to monitoring. \nIf it alarms and shows Calibration Failed, press the red button and try again." />
-    </ScrollView>
+            android:layout_marginTop="8dp"
+            android:text="@string/cal_intro"
+            android:textAppearance="@style/TextAppearance.ALSAlert.Secondary" />
 
-    <Button
-        android:id="@+id/startCalButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Start Calibration"
-        android:translationX="140dp"
-        android:translationY="600dp" />
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.ALSAlert.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp">
 
-</FrameLayout>
+            <LinearLayout
+                android:id="@+id/textView18"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cal_steps_title"
+                    android:textAppearance="@style/TextAppearance.ALSAlert.SectionTitle" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/cal_item1"
+                    android:textAppearance="@style/TextAppearance.ALSAlert.Body" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/cal_item2"
+                    android:textAppearance="@style/TextAppearance.ALSAlert.Body" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/cal_item3"
+                    android:textAppearance="@style/TextAppearance.ALSAlert.Body" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/cal_item4"
+                    android:textAppearance="@style/TextAppearance.ALSAlert.Body" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/cal_item5"
+                    android:textAppearance="@style/TextAppearance.ALSAlert.Body" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/cal_failed_note"
+                    android:textAppearance="@style/TextAppearance.ALSAlert.Secondary" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <Button
+            android:id="@+id/startCalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/cal_start" />
+    </LinearLayout>
+</ScrollView>

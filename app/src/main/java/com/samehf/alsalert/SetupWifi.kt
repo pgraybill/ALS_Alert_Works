@@ -32,7 +32,11 @@ class SetupWifi : AppCompatActivity() {
         if(wifiStatus=="failed") {
             wifiErrorText.visibility = View.VISIBLE
         } else {
-            wifiErrorText.visibility = View.INVISIBLE
+            wifiErrorText.visibility = View.GONE
+        }
+
+        findViewById<Button>(R.id.openWifiSettingsButton).setOnClickListener {
+            startActivity(Intent(android.provider.Settings.ACTION_WIFI_SETTINGS))
         }
 
         var continueButton = findViewById<Button>(R.id.wificontinuebutton)
