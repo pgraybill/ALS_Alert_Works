@@ -11,6 +11,12 @@ proper Arduino sketch folder, with the ESP32 <-> Firebase fixes applied.
   also too big for the default.)
 - Libraries: Firebase Arduino Client Library for ESP8266 and ESP32 (4.4.x),
   SSD1803A_I2C, Bounce2
+- Recommended while developing: **Erase All Flash Before Sketch Upload: Enabled**.
+  Every upload then starts the board fresh in "ALS Alert" setup mode. It also
+  erases the saved calibration, so recalibrate after uploading.
+- The firmware uses GPIO14 (right electrode) which is also the ESP32-C5's USB D+
+  line, so the USB port stops working once the firmware starts. To upload, hold
+  BOOT while pressing RESET (download mode), or use the board's UART port.
 
 ## Firestore document `ALSAlert/{uid}`
 
