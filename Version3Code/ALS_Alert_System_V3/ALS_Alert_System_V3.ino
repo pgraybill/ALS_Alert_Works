@@ -115,6 +115,48 @@
     float LDAT =   0.2;
     uint8_t LDAD = 13; 
 
+  // Saved calibration: the values calibration sets, kept in NVS so a power cut
+  // doesn't lose them. defaultCal holds the values above, used until a calibration succeeds.
+    struct CalData {
+      uint32_t magic;
+      float upper, lower;
+      uint8_t noem; uint16_t met, slet; float po;
+      uint16_t nfft; float maxFreq, minFreq, ldat; uint8_t ldad;
+    };
+    const uint32_t CAL_MAGIC = 0xCA1B0001;
+    CalData defaultCal;
+
+    CalData currentCalibration() {
+      CalData c = { CAL_MAGIC, Upper_Thresh, Lower_Thresh, NOEM, MET, SLET, PO,
+                    nFFT, Max_Freq, Min_Freq, LDAT, LDAD };
+      return c;
+    }
+
+    void applyCalibration(const CalData& c) {
+      Upper_Thresh = c.upper; Lower_Thresh = c.lower;
+      NOEM = c.noem; MET = c.met; SLET = c.slet; PO = c.po;
+      nFFT = c.nfft; Max_Freq = c.maxFreq; Min_Freq = c.minFreq; LDAT = c.ldat; LDAD = c.ldad;
+    }
+
+    void saveCalibration() {
+      CalData c = currentCalibration();
+      devicePrefs.putBytes("cal", &c, sizeof(c));
+      Serial.println("Calibration saved");
+    }
+
+    // Loads the last successful calibration, or the defaults if there is none
+    void loadCalibration() {
+      CalData c;
+      if (devicePrefs.getBytesLength("cal") == sizeof(c) &&
+          devicePrefs.getBytes("cal", &c, sizeof(c)) == sizeof(c) && c.magic == CAL_MAGIC) {
+        applyCalibration(c);
+        Serial.println("Using saved calibration");
+      } else {
+        applyCalibration(defaultCal);
+        Serial.println("No saved calibration: using default thresholds");
+      }
+    }
+
   uint16_t Cal_Thresh = 10000; // Duration of active calibration
   uint8_t RA = 10;
 
@@ -230,6 +272,7 @@
   void clearStoredCredentials();
   bool setFirestoreValue(String key, String value);
   bool writeServerTime(const char* fieldPath);
+  void playAcknowledgement();
   bool writeHeartbeat();
   bool uploadEvent(const CloudEvent& evt);
   void queueCloudEvent(uint8_t type, uint8_t source);
@@ -303,10 +346,11 @@ void setup() {
   // Create Event Queue for the Wi-Fi Task (holds alarms until uploaded)
     xEventQueue = xQueueCreate(16, sizeof(CloudEvent));
 
-  // Create FreeRTOS Tasks on Core 0
-  // WiFiTask needs 16 KB: TLS handshakes in Firebase_ESP_Client overflow 8 KB
-  // Resume monitoring if the device was monitoring when it lost power
+  // Restore the last calibration, and resume monitoring if the device was
+  // monitoring when it lost power
     devicePrefs.begin("alsalert", false);
+    defaultCal = currentCalibration();
+    loadCalibration();
     savedMonitoring = devicePrefs.getBool("monitoring", false);
     if (savedMonitoring) {
       Serial.println("Was monitoring before power loss: resuming Run Device");
@@ -314,6 +358,8 @@ void setup() {
       stateJustChanged = 1;
     }
 
+  // Create FreeRTOS Tasks on Core 0
+  // WiFiTask needs 16 KB: TLS handshakes in Firebase_ESP_Client overflow 8 KB
     xTaskCreatePinnedToCore(TaskBiosignal, "BiosignalTask", 4096,  NULL, 5, NULL, 0);
     xTaskCreatePinnedToCore(TaskUI_FSM,    "UITask",        4096,  NULL, 2, NULL, 0);
     xTaskCreatePinnedToCore(TaskWiFiCloud, "WiFiTask",      16384, NULL, 1, NULL, 0);
@@ -629,6 +675,7 @@ void TaskUI_FSM(void *pvParameters) {
 
 
         if ((Count_Min + Count_Max) <= 4) {
+          loadCalibration(); // The failed run overwrote the thresholds: keep the last good ones
           Trigger = 4;
           MenuState = Alarm_State;
 
@@ -725,6 +772,7 @@ void TaskUI_FSM(void *pvParameters) {
           Lower_Thresh = Midpoint - Down_Adjust;
 
           if ((Upper_Thresh - Lower_Thresh) <= 200) {
+            loadCalibration(); // The failed run overwrote the thresholds: keep the last good ones
             Trigger = 4;
             MenuState = Alarm_State;
           } else {
@@ -735,7 +783,8 @@ void TaskUI_FSM(void *pvParameters) {
             digitalWrite(Cal_LED, HIGH);
             Serial.print("Average Frequency is "); Serial.println(Avg_F);
             Serial.println("Done Calibration!");
-        
+            saveCalibration();
+
             lcd.cls();
             lcd.display(LINES_4);  
             lcd.locate(1,1); lcd.print("Calibrate    ***");
@@ -922,19 +971,24 @@ void TaskUI_FSM(void *pvParameters) {
 
         digitalWrite(Alarm, LOW);
 
-        // Patient alarm stopped from the app: silence and go straight back to monitoring.
+        // Stopped from the app: tell the patient the caregiver has seen the alert.
+        bool stoppedFromApp = remoteStopRequested;
+        remoteStopRequested = false;
+        if (stoppedFromApp) {
+          playAcknowledgement();
+        }
+
+        // Patient alarm stopped from the app: go straight back to monitoring.
         // A loose electrode would re-alarm at once if monitoring resumed, and a failed
         // calibration has nothing to monitor with, so those return to the menu like the
         // red button (someone has to fix them at the device).
-        if (remoteStopRequested && Trigger == 1) {
-          remoteStopRequested = false;
+        if (stoppedFromApp && Trigger == 1) {
           Trigger = 0;
           SelState = opt1;
           MenuState = Run_Device;
           stateJustChanged = 1;
           break;
         }
-        remoteStopRequested = false;
 
         lcd.cls(); lcd.display(LINES_4);
         lcd.locate(1,1); lcd.print("Calibrate    ***");
@@ -1311,6 +1365,28 @@ void TaskWiFiCloud(void *pvParameters) {
     }
     Serial.print("Write of "); Serial.print(fieldPath); Serial.print(" failed: "); Serial.println(fbdo.errorReason());
     return false;
+  }
+
+  // Played when an alert is stopped from the app, so the patient knows the caregiver
+  // has seen it. Two groups of three quick beeps: clearly different from the alarm's
+  // steady 0.5 s on/off. Runs in the UI task (it owns the LCD) and takes about 3 s.
+  void playAcknowledgement() {
+    lcd.cls(); lcd.display(LINES_4);
+    lcd.locate(1,1); lcd.print("Caregiver has   ");
+    lcd.locate(2,1); lcd.print("seen the alert. ");
+    lcd.locate(3,1); lcd.print("Help is coming. ");
+
+    for (int group = 0; group < 2; group++) {
+      for (int beep = 0; beep < 3; beep++) {
+        digitalWrite(Alarm, HIGH);
+        vTaskDelay(pdMS_TO_TICKS(80));
+        digitalWrite(Alarm, LOW);
+        vTaskDelay(pdMS_TO_TICKS(80));
+      }
+      vTaskDelay(pdMS_TO_TICKS(400));
+    }
+    vTaskDelay(pdMS_TO_TICKS(1500)); // Leave the message up a moment
+    lcd.cls();
   }
 
   // lastSeen heartbeat, used by the checkDeviceOnline Cloud Function
