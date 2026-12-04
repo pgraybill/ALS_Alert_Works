@@ -56,7 +56,7 @@
   const int EOG_Pin      = 6;
   const int Select       = 8;
   const int Alarm        = 10;
-  const int Reset_Button = 26;
+  const int Reset_Button = 26; // Red button: active LOW (pressed = GND)
   const int Cal_LED      = 23;
   const int CompPin      = 27; // Comparator Pin for electrode contact
   const int Battery      = 4;
@@ -297,7 +297,7 @@ void setup() {
     pinMode(Alarm, OUTPUT);
     pinMode(Scroll, INPUT);   
     pinMode(Select, INPUT);   
-    pinMode(Reset_Button, INPUT_PULLDOWN); 
+    pinMode(Reset_Button, INPUT_PULLUP);   // Red button pulls the pin to GND when pressed
     pinMode(CompPin, INPUT);   
     pinMode(CompPin2, INPUT);   
 
@@ -897,7 +897,7 @@ void TaskUI_FSM(void *pvParameters) {
         bool electrodeEventSent = false;
 
         if (Trigger == 1) {
-          while (resetButton.read() == LOW && Trigger == 1 && !remoteStopRequested) {
+          while (resetButton.read() == HIGH && Trigger == 1 && !remoteStopRequested) {
             lcd.display(LINES_4);
             lcd.locate(1,1); lcd.print("Alarm Triggered");
             lcd.locate(2,1); lcd.print("Hit Red button");
@@ -911,7 +911,7 @@ void TaskUI_FSM(void *pvParameters) {
             vTaskDelay(10);
           }
         } else if (Trigger == 2) { 
-          while (resetButton.read() == LOW && Trigger == 2 && !remoteStopRequested) {
+          while (resetButton.read() == HIGH && Trigger == 2 && !remoteStopRequested) {
             lcd.display(LINES_4);
             lcd.locate(1,1); lcd.print("Left Electrode");
             lcd.locate(2,1); lcd.print("Loose           ");
@@ -932,7 +932,7 @@ void TaskUI_FSM(void *pvParameters) {
             vTaskDelay(10);
           }
         } else if (Trigger == 3) {
-          while (resetButton.read() == LOW && Trigger == 3 && !remoteStopRequested) {
+          while (resetButton.read() == HIGH && Trigger == 3 && !remoteStopRequested) {
             lcd.display(LINES_4);
             lcd.locate(1,1); lcd.print("Right Electrode ");
             lcd.locate(2,1); lcd.print("Loose            ");
@@ -953,7 +953,7 @@ void TaskUI_FSM(void *pvParameters) {
             vTaskDelay(10);
           }
         } else if (Trigger == 4) {
-          while (resetButton.read() == LOW && Trigger == 4 && !remoteStopRequested) {
+          while (resetButton.read() == HIGH && Trigger == 4 && !remoteStopRequested) {
             lcd.display(LINES_4);
             lcd.locate(1,1); lcd.print(" Calibration  ");
             lcd.locate(2,1); lcd.print(" Failed ");
