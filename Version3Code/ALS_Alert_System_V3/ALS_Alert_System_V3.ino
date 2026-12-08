@@ -896,6 +896,10 @@ void TaskUI_FSM(void *pvParameters) {
         unsigned long alertStart = millis();
         bool electrodeEventSent = false;
 
+        // Clear the previous screen first: the alert lines are shorter than 16
+        // characters and would otherwise leave old text at the end of a row.
+        lcd.cls(); lcd.display(LINES_4);
+
         if (Trigger == 1) {
           while (resetButton.read() == HIGH && Trigger == 1 && !remoteStopRequested) {
             lcd.display(LINES_4);
