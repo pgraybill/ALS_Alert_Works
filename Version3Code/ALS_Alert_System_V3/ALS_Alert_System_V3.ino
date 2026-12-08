@@ -903,9 +903,9 @@ void TaskUI_FSM(void *pvParameters) {
         if (Trigger == 1) {
           while (resetButton.read() == HIGH && Trigger == 1 && !remoteStopRequested) {
             lcd.display(LINES_4);
-            lcd.locate(1,1); lcd.print("Alarm Triggered");
-            lcd.locate(2,1); lcd.print("Hit Red button");
-            lcd.locate(3,1); lcd.print("to reset device");
+            lcd.locate(1,1); lcd.print("Alarm Triggered ");
+            lcd.locate(2,1); lcd.print("Hit red button  ");
+            lcd.locate(3,1); lcd.print("to reset device.");
 
             resetButton.update(); 
             if (millis() - BeepTime >= BeepThresh) {
@@ -917,10 +917,10 @@ void TaskUI_FSM(void *pvParameters) {
         } else if (Trigger == 2) { 
           while (resetButton.read() == HIGH && Trigger == 2 && !remoteStopRequested) {
             lcd.display(LINES_4);
-            lcd.locate(1,1); lcd.print("Left Electrode");
+            lcd.locate(1,1); lcd.print("Left Electrode  ");
             lcd.locate(2,1); lcd.print("Loose           ");
-            lcd.locate(3,1); lcd.print("Hit Red button");
-            lcd.locate(4,1); lcd.print("to reset device");
+            lcd.locate(3,1); lcd.print("Hit red button  ");
+            lcd.locate(4,1); lcd.print("to reset device.");
 
             if (!electrodeEventSent && millis() - alertStart >= ELECTRODE_DEBOUNCE_MS
                 && digitalRead(CompPin) == 1) {
@@ -939,9 +939,9 @@ void TaskUI_FSM(void *pvParameters) {
           while (resetButton.read() == HIGH && Trigger == 3 && !remoteStopRequested) {
             lcd.display(LINES_4);
             lcd.locate(1,1); lcd.print("Right Electrode ");
-            lcd.locate(2,1); lcd.print("Loose            ");
-            lcd.locate(3,1); lcd.print("Hit Red button");
-            lcd.locate(4,1); lcd.print("to reset device");
+            lcd.locate(2,1); lcd.print("Loose           ");
+            lcd.locate(3,1); lcd.print("Hit red button  ");
+            lcd.locate(4,1); lcd.print("to reset device.");
 
             if (!electrodeEventSent && millis() - alertStart >= ELECTRODE_DEBOUNCE_MS
                 && digitalRead(CompPin2) == 1) {
