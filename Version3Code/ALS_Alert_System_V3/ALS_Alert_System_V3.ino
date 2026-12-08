@@ -332,7 +332,7 @@ void setup() {
     lcd.display(VIEW_BOTTOM);
     lcd.display(LINES_3_2); 
     lcd.locate(2,1);                  
-    lcd.print("   Device  ON");  
+    lcd.print("   Device On    ");  
     delay(1000);
 
   // Render Initial Main Menu Screen (All 4 Options)
@@ -341,7 +341,7 @@ void setup() {
     lcd.locate(1,1); lcd.print("Calibrate    ***");
     lcd.locate(2,1); lcd.print("Battery Menu    ");
     lcd.locate(3,1); lcd.print("Run Device      ");
-    lcd.locate(4,1); lcd.print("Wifi Setup      ");
+    lcd.locate(4,1); lcd.print("WiFi Setup      ");
 
   // Create Event Queue for the Wi-Fi Task (holds alarms until uploaded)
     xEventQueue = xQueueCreate(16, sizeof(CloudEvent));
@@ -425,7 +425,7 @@ void TaskUI_FSM(void *pvParameters) {
             lcd.locate(1,1); lcd.print("Calibrate    ***");
             lcd.locate(2,1); lcd.print("Battery Menu    ");
             lcd.locate(3,1); lcd.print("Run Device      ");
-            lcd.locate(4,1); lcd.print("Wifi Setup      ");
+            lcd.locate(4,1); lcd.print("WiFi Setup      ");
 
             if (scrollButton.fell()) {
               SelState = opt2;
@@ -441,7 +441,7 @@ void TaskUI_FSM(void *pvParameters) {
             lcd.locate(1,1); lcd.print("Calibrate       ");
             lcd.locate(2,1); lcd.print("Battery Menu ***");
             lcd.locate(3,1); lcd.print("Run Device      ");
-            lcd.locate(4,1); lcd.print("Wifi Setup      ");
+            lcd.locate(4,1); lcd.print("WiFi Setup      ");
 
             if (scrollButton.fell()) {
               SelState = opt3;
@@ -457,7 +457,7 @@ void TaskUI_FSM(void *pvParameters) {
             lcd.locate(1,1); lcd.print("Calibrate       ");
             lcd.locate(2,1); lcd.print("Battery Menu    ");
             lcd.locate(3,1); lcd.print("Run Device   ***");
-            lcd.locate(4,1); lcd.print("Wifi Setup      ");
+            lcd.locate(4,1); lcd.print("WiFi Setup      ");
 
             if (scrollButton.fell()) {
               SelState = opt4;
@@ -472,7 +472,7 @@ void TaskUI_FSM(void *pvParameters) {
             lcd.locate(1,1); lcd.print("Calibrate       ");
             lcd.locate(2,1); lcd.print("Battery Menu    ");
             lcd.locate(3,1); lcd.print("Run Device      ");
-            lcd.locate(4,1); lcd.print("Wifi Setup   ***");
+            lcd.locate(4,1); lcd.print("WiFi Setup   ***");
 
             if (scrollButton.fell()) {
               SelState = opt1; // Wrap around back to opt1
@@ -494,9 +494,9 @@ void TaskUI_FSM(void *pvParameters) {
           if (WiFi.status() == WL_CONNECTED) {
             lcd.locate(1,1); lcd.print("WiFi Connected  ");
             if (cloudStatus == CLOUD_AUTH_FAILED) {
-              lcd.locate(2,1); lcd.print("Cloud auth fail ");
+              lcd.locate(2,1); lcd.print("Cloud Auth Fail ");
             } else if (cloudStatus != CLOUD_ONLINE) {
-              lcd.locate(2,1); lcd.print("Cloud connecting");
+              lcd.locate(2,1); lcd.print("Cloud Connecting");
             } else if (SHOW_IP_ADDRESS) {
               lcd.locate(2,1); lcd.print(WiFi.localIP().toString().c_str());
             } else {
@@ -532,10 +532,10 @@ void TaskUI_FSM(void *pvParameters) {
 
       case Wifi_Reset_Confirm:
         lcd.display(LINES_4);
-        lcd.locate(1,1); lcd.print("Reset WiFi?");
-        lcd.locate(2,1); lcd.print("Sel=YES Scroll=NO");
+        lcd.locate(1,1); lcd.print("Reset WiFi?     ");
+        lcd.locate(2,1); lcd.print("Sel=Yes Scrl=No ");
         lcd.locate(3,1); lcd.print("Clears all saved");
-        lcd.locate(4,1); lcd.print("credentials!");
+        lcd.locate(4,1); lcd.print("credentials!    ");
 
         if (selButton.rose()) {
           lcd.cls();
@@ -562,7 +562,7 @@ void TaskUI_FSM(void *pvParameters) {
           if (Cal_Count == 1) {
             Time_Cal_Alt_Mini = millis();
             lcd.display(LINES_3_3);
-            lcd.locate(1,1); lcd.print(" CALIBRATING IN");
+            lcd.locate(1,1); lcd.print(" Calibrating in ");
             lcd.locate(3,1); lcd.print("       3");
             Serial.println("3");
             while (millis() - Time_Cal_Alt_Mini <= 1000) { vTaskDelay(1); }
@@ -581,7 +581,7 @@ void TaskUI_FSM(void *pvParameters) {
           } else if (Cal_Count == 4) {
             Time_Cal_Alt_Mini = millis();
             lcd.display(LINES_3_3);
-            lcd.locate(3,1); lcd.print("       GO!");
+            lcd.locate(3,1); lcd.print("       Go!      ");
             Serial.println("GO!");
             while (millis() - Time_Cal_Alt_Mini <= 1000) { vTaskDelay(1); }
             Done = 1;
@@ -790,7 +790,7 @@ void TaskUI_FSM(void *pvParameters) {
             lcd.locate(1,1); lcd.print("Calibrate    ***");
             lcd.locate(2,1); lcd.print("Battery Menu    ");
             lcd.locate(3,1); lcd.print("Run Device      ");
-            lcd.locate(4,1); lcd.print("Wifi Setup      ");
+            lcd.locate(4,1); lcd.print("WiFi Setup      ");
           }
         }
         digitalWrite(Cal_LED, LOW);
@@ -815,7 +815,7 @@ void TaskUI_FSM(void *pvParameters) {
           lcd.locate(1,1); lcd.print("Calibrate    ***");
           lcd.locate(2,1); lcd.print("Battery Menu    ");
           lcd.locate(3,1); lcd.print("Run Device      ");
-          lcd.locate(4,1); lcd.print("Wifi Setup      ");
+          lcd.locate(4,1); lcd.print("WiFi Setup      ");
           W_power = 1; B_power = 1; Wp_prev = 1; Bp_prev = 1;
         } else {
           if (B_power == 0 && Bp_prev == 0) {
@@ -823,12 +823,12 @@ void TaskUI_FSM(void *pvParameters) {
             lcd.locate(1,1); lcd.print("                    ");
             if (millis() - B_Alt_delay > Blink_dly) {
               Blink = !Blink;
-              lcd.locate(2,1); lcd.print(Blink ? "                 " : "  Battery  Low  ");
+              lcd.locate(2,1); lcd.print(Blink ? "                " : "  Battery Low   ");
               B_Alt_delay = millis();  
             }
           } else if (B_power == 1) {
             lcd.display(LINES_3_2);  
-            lcd.locate(2,1); lcd.print("Battery  Charged"); 
+            lcd.locate(2,1); lcd.print("Battery Charged "); 
           }
         }
         break; 
@@ -849,7 +849,7 @@ void TaskUI_FSM(void *pvParameters) {
           lcd.locate(1,1); lcd.print("Calibrate    ***");
           lcd.locate(2,1); lcd.print("Battery Menu    ");
           lcd.locate(3,1); lcd.print("Run Device      ");
-          lcd.locate(4,1); lcd.print("Wifi Setup      ");
+          lcd.locate(4,1); lcd.print("WiFi Setup      ");
           W_power = 1; B_power = 1; Wp_prev = 1; Bp_prev = 1;
 
         } else {
@@ -860,8 +860,8 @@ void TaskUI_FSM(void *pvParameters) {
 
           if (W_power == 0 && Wp_prev == 1) {  
             lcd.cls(); lcd.display(LINES_2);
-            lcd.locate(1,4); lcd.print("Wall power");
-            lcd.locate(2,3); lcd.print("disconnected");
+            lcd.locate(1,4); lcd.print("Wall Power");
+            lcd.locate(2,3); lcd.print("Disconnected");
             
           } else if (W_power == 0 && Wp_prev == 0) {
             if (B_power == 0 && Bp_prev == 0) {
@@ -869,11 +869,11 @@ void TaskUI_FSM(void *pvParameters) {
               lcd.locate(1,1); lcd.print("                    ");
               if (millis() - B_Alt_delay > Blink_dly) {
                 Blink = !Blink;
-                lcd.locate(2,1); lcd.print(Blink ? "                 " : "  Battery  Low  ");
+                lcd.locate(2,1); lcd.print(Blink ? "                " : "  Battery Low   ");
                 B_Alt_delay = millis();  
               }
             } else if (B_power == 1 && Bp_prev == 0) {
-              lcd.locate(2,1); lcd.print("Battery  Charged"); 
+              lcd.locate(2,1); lcd.print("Battery Charged "); 
             }
           } else if (W_power == 1 && Wp_prev == 0) {
             lcd.cls(); lcd.display(LINES_3_2);
@@ -959,10 +959,10 @@ void TaskUI_FSM(void *pvParameters) {
         } else if (Trigger == 4) {
           while (resetButton.read() == HIGH && Trigger == 4 && !remoteStopRequested) {
             lcd.display(LINES_4);
-            lcd.locate(1,1); lcd.print(" Calibration  ");
-            lcd.locate(2,1); lcd.print(" Failed ");
-            lcd.locate(3,1); lcd.print(" Recalibrate ");
-            lcd.locate(4,1); lcd.print("              ");
+            lcd.locate(1,1); lcd.print("Calibration     ");
+            lcd.locate(2,1); lcd.print("Failed          ");
+            lcd.locate(3,1); lcd.print("Please          ");
+            lcd.locate(4,1); lcd.print("recalibrate.    ");
 
             resetButton.update(); 
             if (millis() - BeepTime >= BeepThresh2) {
@@ -998,7 +998,7 @@ void TaskUI_FSM(void *pvParameters) {
         lcd.locate(1,1); lcd.print("Calibrate    ***");
         lcd.locate(2,1); lcd.print("Battery Menu    ");
         lcd.locate(3,1); lcd.print("Run Device      ");
-        lcd.locate(4,1); lcd.print("Wifi Setup      ");
+        lcd.locate(4,1); lcd.print("WiFi Setup      ");
 
         Trigger = 0;
         MenuState = Main_Menu;
